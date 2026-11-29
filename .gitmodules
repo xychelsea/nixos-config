@@ -1,0 +1,3 @@
+[submodule "vendor/nixos-beaglev-fire"]
+	path = vendor/nixos-beaglev-fire
+	url = https://github.com/xychelsea/nixos-beaglev-fire.git
