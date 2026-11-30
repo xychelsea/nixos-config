@@ -15,6 +15,7 @@ in
   boot = {
     consoleLogLevel = 4;
     extraModulePackages = lib.mkForce [
+      config.boot.zfs.modulePackage
       (config.boot.kernelPackages.nvidia-oot-modules.overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''
           chmod +x nvdisplay/kernel-open/pahole.sh
