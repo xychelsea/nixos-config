@@ -325,6 +325,7 @@ in
       settings = {
         PasswordAuthentication = false;
         PermitRootLogin = "no";
+      };
     };
     zfs = {
       autoScrub = {
