@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 let
   homeManager = builtins.fetchTarball {
-    url = "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz";
+    url = "https://github.com/nix-community/home-manager/archive/master.tar.gz";
   };
   impermanence = builtins.fetchTarball
     "https://github.com/nix-community/impermanence/archive/master.tar.gz";
@@ -10,18 +10,20 @@ in
   boot = {
     consoleLogLevel = 4;
     initrd = {
-      luks.devices.nixos = {
-        allowDiscards = true;
-        keyFile = "/cryptroot.key";
-      };
-      secrets = {
-        "/cryptroot.key" = "/persist/etc/cryptsetup-keys.d/cryptroot.key";
-      };
+      compressor = "gzip";
+      availableKernelModules = [
+      ];
+      kernelModules = [
+      ];
     };
-    kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [
     ];
     kernelParams = [
+      "console=ttyS0,115200"
+      "earlycon"
+      "rootwait"
+      "net.ifnames=0"
+      "uio_pdrv_genirq.of_id=generic-uio"
     ];
     loader = {
       efi = {
@@ -32,15 +34,7 @@ in
         enable = false;
       };
       grub = {
-        devices = [ "nodev" ];
-        enable = true;
-        enableCryptodisk = true;
-        efiSupport = true;
-        fontSize = 36;
-        fsIdentifier = "provided";
-        gfxmodeEfi = "auto";
-        gfxpayloadEfi = "keep";
-        theme = ./grub-theme;
+        enable = false;
       };
     };
     supportedFilesystems = [
@@ -248,7 +242,7 @@ in
     config = {
       allowUnfree = true;
     };
-    hostPlatform = "x86_64-linux";
+    hostPlatform = "riscv64-linux";
     overlays = [ (import "${homeManager}/overlay.nix") ];
   };
   programs = {
