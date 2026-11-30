@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 let
   homeManager = builtins.fetchTarball {
-    url = "https://github.com/nix-community/home-manager/archive/master.tar.gz";
+    url = "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
   };
   impermanence = builtins.fetchTarball
     "https://github.com/nix-community/impermanence/archive/master.tar.gz";
@@ -140,10 +140,13 @@ in
       ffmpeg
       gcc
       git
+      glab
       glib
+      gptfdisk
       home-manager
       jq
       kitty.terminfo
+      libsecret
       llvm
       neovim
       nvme-cli
@@ -274,6 +277,12 @@ in
     settings = {
       auto-optimise-store = true;
       experimental-features = [ "nix-command" "flakes" ];
+      extra-substituters = [
+        "https://nixos-raspberrypi.cachix.org"
+      ];
+      extra-trusted-public-keys = [
+        "nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="
+      ];
     };
   };
   nixpkgs = {
@@ -312,7 +321,6 @@ in
       settings = {
         PasswordAuthentication = false;
         PermitRootLogin = "no";
-      };
     };
   };
   system = {
@@ -332,11 +340,11 @@ in
     xychelsea = {
       description = "Chelsea E. Manning";
       extraGroups = [
-        "networkmanager"
-        "wheel"
         "docker"
-        "video"
+        "networkmanager"
         "render"
+        "video"
+        "wheel"
       ];
       group = "users";
       hashedPasswordFile = "/persist/secrets/xychelsea.passwd";

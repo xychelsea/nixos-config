@@ -8,3 +8,6 @@ result-*
 # Ignore automatically generated direnv output
 .direnv
 
+# Ignore submodules for devices
+vendor/nixos-raspberrypi
+vendor/nixos-beaglev-fire
