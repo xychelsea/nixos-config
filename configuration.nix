@@ -88,7 +88,10 @@ in
       "zfs"
     ];
     zfs = {
-      extraPools = [ "tank" ];
+      extraPools = [
+        "dozer"
+        "tank"
+      ];
       forceImportRoot = false;
     };
   };
