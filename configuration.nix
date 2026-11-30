@@ -375,9 +375,9 @@ in
     xychelsea = {
       description = "Chelsea E. Manning";
       extraGroups = [
+        "docker"
         "networkmanager"
         "wheel"
-        "docker"
       ];
       group = "users";
       hashedPasswordFile = "/persist/secrets/xychelsea.passwd";
