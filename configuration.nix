@@ -81,6 +81,7 @@ in
       ];
       files = [
         "/etc/machine-id"
+        "/root/.nix-channels"
       ];
     };
     sessionVariables = {
@@ -99,9 +100,11 @@ in
       eza
       gcc
       git
+      glab
       glib
       gnome-shell
       gnome-themes-extra
+      gptfdisk
       home-manager
       hyprcursor
       hypridle
@@ -111,11 +114,13 @@ in
       hyprpolkitagent
       jq
       kitty.terminfo
+      libsecret
       llvm
       mullvad
       mullvad-vpn
       neovim
       papirus-icon-theme
+      parted
       pavucontrol
       pyprland
       python3
@@ -241,6 +246,12 @@ in
     settings = {
       auto-optimise-store = true;
       experimental-features = [ "nix-command" "flakes" ];
+      extra-substituters = [
+        "https://nixos-raspberrypi.cachix.org"
+      ];
+      extra-trusted-public-keys = [
+        "nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="
+      ];
     };
   };
   nixpkgs = {
@@ -293,6 +304,9 @@ in
     mullvad-vpn = {
       enable = true;
     };
+    oo7 = {
+      enable = true;
+    };
     pipewire = {
       alsa = {
         enable = true;
@@ -327,9 +341,9 @@ in
     xychelsea = {
       description = "Chelsea E. Manning";
       extraGroups = [
+        "docker"
         "networkmanager"
         "wheel"
-        "docker"
       ];
       group = "users";
       hashedPasswordFile = "/persist/secrets/xychelsea.passwd";
