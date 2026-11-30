@@ -326,6 +326,16 @@ in
         PasswordAuthentication = false;
         PermitRootLogin = "no";
     };
+    zfs = {
+      autoScrub = {
+        enable = true;
+        interval = "monthly";
+        pools = [
+          "dozer"
+          "tank"
+        ];
+      };
+    };
   };
   system = {
     stateVersion = "26.11";
