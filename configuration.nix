@@ -140,6 +140,7 @@ in
       sassc
       slack
       spotify
+      vectorcraft
       vlc
       wget
       wlogout
