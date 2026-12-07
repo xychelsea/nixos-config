@@ -209,6 +209,10 @@ in
     ];
   };
   hardware = {
+    bluetooth = {
+      enable = true;
+      powerOnBoot = true;
+    };
   };
   home-manager = {
     useGlobalPkgs = true;
@@ -285,6 +289,9 @@ in
     };
   };
   services = {
+    blueman = {
+      enable = true;
+    };
     btrfs = {
       autoScrub = {
         enable = true;
