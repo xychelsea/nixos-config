@@ -98,6 +98,7 @@ in
       docker
       docker-compose
       eza
+      filmcraft
       gcc
       git
       glab
