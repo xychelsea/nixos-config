@@ -108,6 +108,7 @@ in
       docker-compose
       eza
       ffmpeg-full
+      filmcraft
       gcc
       git
       glab
