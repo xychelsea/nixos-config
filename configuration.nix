@@ -134,6 +134,7 @@ in
       papirus-icon-theme
       parted
       pavucontrol
+      photocraft
       pyprland
       python3
       rofi
