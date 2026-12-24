@@ -8,6 +8,5 @@ result-*
 # Ignore automatically generated direnv output
 .direnv
 
-# Ignore submodules for NVIDIA Jetson devices
-vendor/flake-compat
-vendor/jetpack-nixos
+# Ignore submodules for devices
+vendor/*

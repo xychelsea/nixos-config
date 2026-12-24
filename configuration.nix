@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 let
   homeManager = builtins.fetchTarball {
-    url = "https://github.com/nix-community/home-manager/archive/master.tar.gz";
+    url = "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
   };
   impermanence = builtins.fetchTarball
     "https://github.com/nix-community/impermanence/archive/master.tar.gz";
@@ -110,12 +110,15 @@ in
       docker
       docker-compose
       eza
+      filmcraft
       gcc
       git
+      glab
       glib
       home-manager
       jq
       kitty.terminfo
+      libsecret
       llvm
       neovim
       python3
@@ -299,9 +302,9 @@ in
     xychelsea = {
       description = "Chelsea E. Manning";
       extraGroups = [
+        "docker"
         "networkmanager"
         "wheel"
-        "docker"
       ];
       group = "users";
       hashedPasswordFile = "/persist/secrets/xychelsea.passwd";
