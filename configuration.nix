@@ -102,6 +102,7 @@ in
       docker-compose
       eza
       ffmpeg-full
+      filmcraft
       gcc
       git
       glab
@@ -126,6 +127,7 @@ in
       papirus-icon-theme
       parted
       pavucontrol
+      photocraft
       pyprland
       python3
       rofi
