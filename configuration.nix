@@ -102,6 +102,7 @@ in
       brave
       catppuccin-sddm
       code-cursor
+      codex
       curl
       clang
       docker
